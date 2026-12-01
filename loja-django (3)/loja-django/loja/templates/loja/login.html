@@ -1,0 +1,32 @@
+{% extends "loja/base.html" %}
+{% block titulo %}{% if modo == "entrar" %}Entrar{% else %}Criar conta{% endif %}{% endblock %}
+{% block conteudo %}
+<!-- Página de login e cadastro: usa os formulários prontos do Django -->
+<section class="login-area">
+    <div class="login-card revelar">
+        <span class="login-icone" aria-hidden="true">🥂</span>
+        <h1>{% if modo == "entrar" %}Bem-vindo de volta{% else %}Crie sua conta{% endif %}</h1>
+        <p class="login-sub">{% if modo == "entrar" %}Entre para acompanhar seus pedidos.{% else %}Leva menos de um minuto.{% endif %}</p>
+
+        <!-- Abas para trocar entre Entrar e Cadastrar -->
+        <div class="login-abas">
+            <a href="{% url 'loja:login' %}" class="{% if modo == 'entrar' %}ativo{% endif %}">Entrar</a>
+            <a href="{% url 'loja:cadastro' %}" class="{% if modo == 'cadastrar' %}ativo{% endif %}">Cadastrar</a>
+        </div>
+
+        <form method="post" class="login-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="login-erro">Usuário ou senha incorretos.</div>{% endif %}
+            {% for campo in form %}
+            <label class="campo">
+                <span>{% if campo.name == "username" %}Usuário{% elif campo.name == "password" or campo.name == "password1" %}Senha{% else %}Confirme a senha{% endif %}</span>
+                <input type="{% if 'password' in campo.name %}password{% else %}text{% endif %}" name="{{ campo.html_name }}" value="{{ campo.value|default_if_none:'' }}" required
+                       placeholder="{% if campo.name == 'username' %}seu.usuario{% else %}••••••••{% endif %}">
+                {% for erro in campo.errors %}<small class="login-erro">{{ erro }}</small>{% endfor %}
+            </label>
+            {% endfor %}
+            <button type="submit" class="botao">{% if modo == "entrar" %}Entrar{% else %}Criar conta{% endif %}</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

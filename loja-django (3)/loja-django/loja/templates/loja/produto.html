@@ -1,0 +1,18 @@
+{% extends "loja/base.html" %}
+{% load static %}
+{% block titulo %}{{ produto.nome }}{% endblock %}
+{% block conteudo %}
+<p class="trilha pagina"><a href="{% url 'loja:index' %}">Início</a> › <a href="{% url 'loja:produtos' %}">Produtos</a> › {{ produto.nome }}</p>
+<div class="produto-detalhe aparecer">
+    <img src="{% static produto.imagem %}" alt="Foto do {{ produto.nome }}">
+    <div class="produto-detalhe-info">
+        <h2>{{ produto.nome }}</h2>
+        <p>{{ produto.descricao }}</p>
+        <p class="preco"><strong>R$ {{ produto.preco }}</strong></p>
+        <form method="post" action="{% url 'loja:adicionar' produto.id %}">
+            {% csrf_token %}
+            <button type="submit" class="botao brilho">Adicionar ao carrinho</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

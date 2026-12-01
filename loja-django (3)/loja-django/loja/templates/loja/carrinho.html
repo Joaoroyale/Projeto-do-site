@@ -1,0 +1,43 @@
+{% extends "loja/base.html" %}
+{% block titulo %}Carrinho{% endblock %}
+{% block conteudo %}
+        <section class="pagina aparecer">
+            <h2>Meu carrinho</h2>
+            {% if itens %}
+            <table class="tabela-carrinho">
+                <thead>
+                    <tr><th scope="col">Produto</th><th scope="col">Preço</th><th scope="col">Qtd.</th><th scope="col">Subtotal</th><th scope="col">Ação</th></tr>
+                </thead>
+                <tbody>
+                    {% for item in itens %}
+                    <tr>
+                        <td>{{ item.produto.nome }}</td><td>R$ {{ item.produto.preco }}</td>
+                        <td>{{ item.quantidade }}</td><td>R$ {{ item.subtotal }}</td>
+                        <td>
+                            <form method="post" action="{% url 'loja:remover' item.produto.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="botao-remover" aria-label="Remover {{ item.produto.nome }}">Remover</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <p class="total"><strong>Total: R$ {{ total }}</strong></p>
+
+            <h3>Finalizar compra</h3>
+            <p>Informe seus dados. Vamos seguir com a venda pelo WhatsApp.</p>
+            <form class="formulario" method="post" action="{% url 'loja:finalizar' %}">
+                {% csrf_token %}
+                <label for="nome">Seu nome:</label>
+                <input type="text" id="nome" name="nome" required placeholder="Digite seu nome">
+                <label for="whatsapp">Seu WhatsApp (com DDD):</label>
+                <input type="tel" id="whatsapp" name="whatsapp" required placeholder="(81) 99999-9999">
+                <button type="submit" class="botao">Finalizar compra</button>
+            </form>
+            {% else %}
+            <p>Seu carrinho está vazio.</p>
+            <a class="botao" href="{% url 'loja:index' %}">Ver produtos</a>
+            {% endif %}
+        </section>
+    {% endblock %}

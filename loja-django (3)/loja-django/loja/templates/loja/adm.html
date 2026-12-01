@@ -1,0 +1,26 @@
+{% extends "loja/base.html" %}
+{% load static %}
+{% block titulo %}Painel ADM{% endblock %}
+{% block conteudo %}
+<!-- Painel ADM: mudar o preço aqui muda o valor na loja -->
+<section class="adm-area">
+    <div class="adm-topo revelar">
+        <div><h1>🔒 Painel ADM</h1><p class="login-sub">Altere os preços e clique em salvar. A loja atualiza na hora.</p></div>
+        <form method="post" action="{% url 'loja:adm_sair' %}">{% csrf_token %}<button class="botao-sec" type="submit">Sair do ADM</button></form>
+    </div>
+    {% for m in messages %}<div class="adm-ok">✅ {{ m }}</div>{% endfor %}
+    <form method="post" class="adm-lista">
+        {% csrf_token %}
+        {% for p in produtos %}
+        <div class="adm-item revelar">
+            <img src="{% static p.imagem %}" alt="{{ p.nome }}">
+            <div class="adm-info"><strong>{{ p.nome }}</strong><small>Preço atual na loja: R$ {{ p.preco }}</small></div>
+            <label class="adm-preco"><span>R$</span>
+                <input type="number" step="0.01" min="0" name="preco_{{ p.id }}" value="{{ p.preco|stringformat:'s' }}" aria-label="Novo preço de {{ p.nome }}"></label>
+        </div>
+        {% endfor %}
+        <button type="submit" class="botao">💾 Salvar preços</button>
+    </form>
+    <p class="adm-dica">Para editar nome, foto e descrição, use também o <a href="/admin/">painel completo do Django</a>.</p>
+</section>
+{% endblock %}

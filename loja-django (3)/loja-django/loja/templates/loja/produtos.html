@@ -1,0 +1,14 @@
+{% extends "loja/base.html" %}
+{% block titulo %}Produtos{% endblock %}
+{% block conteudo %}
+<section class="secao-produtos pagina-larga">
+    <div class="titulo-secao"><h2>Todos os <span>produtos</span></h2></div>
+    <!-- Busca: filtra os cards na hora, sem recarregar -->
+    <input class="busca" id="busca" type="search" placeholder="🔎 Buscar bebida..." aria-label="Buscar bebida">
+    <section class="vitrine grade-produtos" id="lista-produtos">
+        {% for produto in produtos %}{% include "loja/_card.html" %}
+        {% empty %}<p>Nenhum produto cadastrado ainda.</p>{% endfor %}
+    </section>
+    <p class="sem-resultado" id="sem-resultado" hidden>Nenhuma bebida encontrada.</p>
+</section>
+{% endblock %}

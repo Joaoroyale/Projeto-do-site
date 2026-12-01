@@ -1,0 +1,14 @@
+{% extends "loja/base.html" %}
+{% block titulo %}Contato{% endblock %}
+{% block conteudo %}
+<section class="pagina aparecer">
+    <h2>Fale conosco</h2>
+    <p>Tire dúvidas ou faça seu pedido. Respondemos pelo WhatsApp.</p>
+    <div class="cartoes">
+        <div class="cartao revelar"><span>💬</span><h3>WhatsApp</h3><p>Finalize um pedido no carrinho e entramos em contato.</p></div>
+        <div class="cartao revelar"><span>🕒</span><h3>Horário</h3><p>Todos os dias.</p></div>
+        <div class="cartao revelar"><span>📍</span><h3>Entrega</h3><p>Consulte as opções disponíveis.</p></div>
+    </div>
+    <a class="botao brilho" href="{% url 'loja:produtos' %}">Ver produtos</a>
+</section>
+{% endblock %}

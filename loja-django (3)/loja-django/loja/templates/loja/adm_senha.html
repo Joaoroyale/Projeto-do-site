@@ -1,0 +1,19 @@
+{% extends "loja/base.html" %}
+{% block titulo %}Área ADM{% endblock %}
+{% block conteudo %}
+<!-- Tela que pede a senha da aba ADM -->
+<section class="login-area">
+    <div class="login-card revelar">
+        <span class="login-icone" aria-hidden="true">🔒</span>
+        <h1>Área do administrador</h1>
+        <p class="login-sub">Digite a senha para gerenciar os preços.</p>
+        <form method="post" class="login-form">
+            {% csrf_token %}
+            {% if erro %}<div class="login-erro">Senha incorreta. Tente de novo.</div>{% endif %}
+            <label class="campo"><span>Senha do ADM</span>
+                <input type="password" name="senha" required placeholder="••••••••" autofocus></label>
+            <button type="submit" class="botao">Entrar no ADM</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

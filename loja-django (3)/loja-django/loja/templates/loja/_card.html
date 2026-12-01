@@ -1,0 +1,9 @@
+{% load static %}
+<article class="produto-card produto revelar">
+    <img class="produto-foto" src="{% static produto.imagem %}" alt="Foto do {{ produto.nome }}" loading="lazy">
+    <div class="produto-info">
+        <h3>{{ produto.nome }}</h3>
+        <p class="preco">R$ {{ produto.preco }}</p>
+        <a class="botao botao-produto" href="{% url 'loja:produto' produto.id %}">Ver detalhes</a>
+    </div>
+</article>

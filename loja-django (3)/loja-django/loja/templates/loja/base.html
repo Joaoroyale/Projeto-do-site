@@ -1,0 +1,76 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Adega do JP: bebidas não alcoólicas para todos os momentos.">
+    <!-- Título que aparece na aba do navegador -->
+    <title>Adega do JP | {% block titulo %}Loja{% endblock %}</title>
+    <link rel="icon" type="image/png" href="{% static 'loja/img/favicon.png' %}">
+    <link rel="stylesheet" href="{% static 'loja/css/estilo.css' %}">
+</head>
+<body>
+    <!-- Barra de progresso da rolagem -->
+    <div class="progresso" id="progresso"></div>
+
+    <!-- Cabeçalho fixo: repete em todas as páginas (vem do base.html) -->
+    <header class="cabecalho" id="cabecalho">
+        <a class="marca" href="{% url 'loja:index' %}" aria-label="Adega do JP - página inicial">
+            <span class="marca-icone" aria-hidden="true">🥂</span>
+            <span class="marca-texto">Adega do <strong>JP</strong></span>
+        </a>
+        <button class="menu-botao" id="menu-botao" aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <!-- Abas do site -->
+        <nav class="navegacao" id="navegacao" aria-label="Menu principal">
+            {% with u=request.resolver_match.url_name %}
+            <a class="{% if u == 'index' %}ativo{% endif %}" href="{% url 'loja:index' %}">🏠 Início</a>
+            <a class="{% if u == 'produtos' or u == 'produto' %}ativo{% endif %}" href="{% url 'loja:produtos' %}">🥤 Produtos</a>
+            <a class="{% if u == 'sobre' %}ativo{% endif %}" href="{% url 'loja:sobre' %}">⭐ Sobre</a>
+            <a class="{% if u == 'contato' %}ativo{% endif %}" href="{% url 'loja:contato' %}">💬 Contato</a>
+            <a class="aba-carrinho {% if u == 'carrinho' %}ativo{% endif %}" href="{% url 'loja:carrinho' %}">🛒 Carrinho
+                {% if qtd_carrinho %}<span class="contador">{{ qtd_carrinho }}</span>{% endif %}</a>
+            <a class="{% if u == 'adm' %}ativo{% endif %}" href="{% url 'loja:adm' %}">🔒 ADM</a>
+            {% if user.is_authenticated %}
+            <form method="post" action="{% url 'loja:sair' %}" class="form-sair">{% csrf_token %}
+                <button type="submit" class="aba-login">👤 {{ user.username }} · Sair</button></form>
+            {% else %}
+            <a class="aba-login {% if u == 'login' or u == 'cadastro' %}ativo{% endif %}" href="{% url 'loja:login' %}">👤 Entrar</a>
+            {% endif %}
+            {% endwith %}
+        </nav>
+    </header>
+
+    <main>
+        {% block conteudo %}{% endblock %}
+    </main>
+
+    <footer class="rodape" id="rodape">
+        <div class="beneficio"><span aria-hidden="true">🚚</span><p><strong>Entrega prática</strong><small>Consulte as opções disponíveis</small></p></div>
+        <div class="beneficio"><span aria-hidden="true">🛡️</span><p><strong>Compra segura</strong><small>Seus dados protegidos</small></p></div>
+        <div class="beneficio"><span aria-hidden="true">💬</span><p><strong>Atendimento</strong><small>Vendas pelo WhatsApp</small></p></div>
+        <nav class="rodape-links" aria-label="Links do rodapé">
+            <a href="{% url 'loja:index' %}">Início</a><a href="{% url 'loja:produtos' %}">Produtos</a>
+            <a href="{% url 'loja:sobre' %}">Sobre</a><a href="{% url 'loja:contato' %}">Contato</a>
+            <a href="{% url 'loja:carrinho' %}">Carrinho</a>
+        </nav>
+        <p class="aviso">© 2026 Adega do JP — Desenvolvido por João Pedro Mendonça Joaquim da Silva</p>
+    </footer>
+
+    <!-- Aba de atalhos: botão flutuante que abre um painel rápido -->
+    <button class="atalho-botao" id="atalho-botao" aria-label="Abrir atalhos" aria-expanded="false" aria-controls="atalho-painel">⚡</button>
+    <aside class="atalho-painel" id="atalho-painel" aria-label="Atalhos rápidos">
+        <h3>Atalhos <small>(tecla A)</small></h3>
+        <a href="{% url 'loja:index' %}"><span>🏠</span> Início</a>
+        <a href="{% url 'loja:produtos' %}"><span>🥤</span> Ver produtos</a>
+        <a href="{% url 'loja:carrinho' %}"><span>🛒</span> Meu carrinho {% if qtd_carrinho %}<b>{{ qtd_carrinho }}</b>{% endif %}</a>
+        <a href="{% url 'loja:sobre' %}"><span>⭐</span> Sobre a loja</a>
+        <a href="{% url 'loja:contato' %}"><span>💬</span> Fale conosco</a>
+        <a href="{% url 'loja:login' %}"><span>👤</span> Entrar / Cadastrar</a>
+        <a href="{% url 'loja:adm' %}"><span>🔒</span> Área ADM</a>
+        <button type="button" id="voltar-topo"><span>⬆️</span> Voltar ao topo</button>
+    </aside>
+
+    <script src="{% static 'loja/js/efeitos.js' %}"></script>
+</body>
+</html>

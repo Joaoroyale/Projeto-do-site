@@ -1,0 +1,10 @@
+{% extends "loja/base.html" %}
+{% block titulo %}Obrigado{% endblock %}
+{% block conteudo %}
+        <section class="pagina aparecer obrigado">
+            <h2>Obrigado, {{ nome }}!</h2>
+            <p>Recebemos o seu pedido e vamos seguir com a venda pelo WhatsApp que você informou:
+                <strong>{{ whatsapp }}</strong>.</p>
+            <a class="botao" href="{% url 'loja:index' %}">Voltar para a loja</a>
+        </section>
+    {% endblock %}

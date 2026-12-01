@@ -1,0 +1,36 @@
+{% extends "loja/base.html" %}
+{% block titulo %}Página inicial{% endblock %}
+{% block conteudo %}
+<section class="banner" id="inicio">
+    <div class="banner-conteudo">
+        <p class="etiqueta">BEM-VINDO À ADEGA</p>
+        <h1 class="aparecer">Adega do <span>JP</span></h1>
+        <p class="frase-banner">As melhores bebidas, <strong>com o melhor preço!</strong></p>
+        <a class="botao botao-banner brilho" href="#produtos">Confira nossos produtos <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="banner-imagem" role="img" aria-label="Copos com bebidas geladas e frutas">
+        <div class="selo-banner flutuar">QUALIDADE<br><strong>EM CADA MOMENTO</strong></div>
+    </div>
+</section>
+
+<section class="numeros">
+    <div class="revelar"><strong data-contar="{{ produtos|length }}">0</strong><span>produtos</span></div>
+    <div class="revelar"><strong data-contar="100">0</strong><span>% gelado</span></div>
+    <div class="revelar"><strong data-contar="7">0</strong><span>dias por semana</span></div>
+</section>
+
+<section class="secao-produtos" id="produtos">
+    <div class="titulo-secao"><h2>Nossos <span>produtos</span></h2>
+        <a class="ver-todos" href="{% url 'loja:produtos' %}">Ver todos →</a></div>
+    <section class="vitrine grade-produtos">
+        {% for produto in produtos %}{% include "loja/_card.html" %}
+        {% empty %}<p>Nenhum produto cadastrado ainda.</p>{% endfor %}
+    </section>
+</section>
+
+<section class="sobre revelar">
+    <h2>Sobre a <span>Adega do JP</span></h2>
+    <p>Uma seleção de bebidas para acompanhar bons momentos, com praticidade e atendimento de qualidade.</p>
+    <a class="botao" href="{% url 'loja:sobre' %}">Conheça a loja</a>
+</section>
+{% endblock %}
